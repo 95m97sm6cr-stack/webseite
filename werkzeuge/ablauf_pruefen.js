@@ -99,8 +99,9 @@ async function seiteMitUhr(browser, seite, heute, testelement) {
   }
 
   /* ---- 3. Echte Terminhinweise, falls vorhanden ----
-     Derzeit gibt es keine. Sobald wieder einer eingebaut wird, prüft dieser
-     Abschnitt ihn von selbst mit – ohne Anpassung am Skript. */
+     Jeder Termin wird einzeln anhand seines Datums gesucht – stehen mehrere
+     auf einer Seite, darf der spätere den früheren nicht verdecken. Neue
+     Termine werden ohne Anpassung am Skript mitgeprüft. */
   let echte = 0;
   for (const seite of SEITEN) {
     const ctx0 = await browser.newContext({ viewport: { width: 1280, height: 900 } });
@@ -119,7 +120,7 @@ async function seiteMitUhr(browser, seite, heute, testelement) {
         [tagVersetzt(datum, 1),  false, 'am Tag danach'],
       ]) {
         const { ctx, page } = await seiteMitUhr(browser, seite, heute, false);
-        const da = await page.evaluate(() => !!document.querySelector('[data-gilt-bis]'));
+        const da = await page.evaluate((d) => !!document.querySelector(`[data-gilt-bis="${d}"]`), datum);
         if (da !== erwartet) meldung(`${seite} (${datum}): ${wann} – ${da ? 'noch da' : 'schon weg'}`);
         await ctx.close();
       }

@@ -310,7 +310,16 @@ Werte stehen im Klartext da (`telephone`, `opens`, `closes` …).
 
 ## Terminhinweis oben auf der Startseite
 
-**Aktuell: Lesung mit Ella Green am 6. Februar 2027.** Streifen auf beiden
+**Aktuell zwei Termine:** Schmuckkurs mit Susanne am 12. Januar 2027
+(`id="schmuckkurs"`, Flyer `assets/img/termine/schmuckkurs-2027-01-12-*`) und
+Lesung mit Ella Green am 6. Februar 2027.
+
+Stehen mehrere Termine an, zeigt die Startseite **nur den nächsten Streifen**;
+die Streifen müssen dafür im HTML nach Datum sortiert stehen (frühester
+zuerst). Ist der erste vorbei, rückt der nächste von selbst nach. Auf der
+Events-Seite stehen alle Kästen untereinander, ebenfalls nach Datum.
+
+Zur Lesung: Streifen auf beiden
 Startseiten, Kasten mit dem Flyer (`assets/img/termine/`) oben auf beiden
 Events-Seiten (`id="lesung"`). Beide tragen `data-gilt-bis="2027-02-06"` und
 verschwinden am 7. Februar von selbst. Danach können Streifen, Kasten und

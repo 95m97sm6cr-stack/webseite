@@ -587,6 +587,14 @@
 
       if (heute > bis) el.remove();
     });
+
+    // Stehen mehrere Termine an, zeigt die Startseite nur den nächsten –
+    // zwei dunkle Streifen übereinander wären zu viel. Die Streifen stehen
+    // im HTML nach Datum sortiert; ist der erste abgelaufen und entfernt,
+    // rückt der nächste von selbst nach. Ohne JavaScript erscheinen alle.
+    $$(".aktion-banner").forEach(function (el, i) {
+      if (i > 0) el.hidden = true;
+    });
   }
 
   /* ===========================================================

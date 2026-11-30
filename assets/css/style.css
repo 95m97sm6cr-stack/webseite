@@ -1244,6 +1244,7 @@ html[lang="en"] .oeffnungszeiten-tabelle tr.heute td:first-child::after {
     rgba(255, 194, 207, 0) 100%);
 }
 
+.aktion-banner[hidden] { display: none; }
 .aktion-banner::before { top: 0; }
 .aktion-banner::after  { bottom: 0; }
 
