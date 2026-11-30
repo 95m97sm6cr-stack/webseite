@@ -343,7 +343,7 @@ Den folgenden Block in **`index.html`** einfügen, und zwar direkt nach
 ```html
   <a class="aktion-banner" href="events.html#termin" data-gilt-bis="2027-03-14">
     <span class="aktion-text">
-      <span class="aktion-marke">Save the date</span>
+      <span class="aktion-marke">Termin im b.ellers</span>
       <span class="aktion-titel">Name der Veranstaltung</span>
       <span class="aktion-daten">
         <span><strong>Samstag, 14. März 2027</strong></span>

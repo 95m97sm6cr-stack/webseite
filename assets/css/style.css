@@ -1196,65 +1196,42 @@ html[lang="en"] .oeffnungszeiten-tabelle tr.heute td:first-child::after {
 }
 
 /* ---------- Aktions-Banner und Termin-Kasten ----------
-   ACHTUNG, KEIN TOTER CODE: Diese Regeln werden derzeit von keiner Seite
-   benutzt und sind trotzdem absichtlich aufgehoben. Sie gestalten den
-   Terminhinweis oben auf der Startseite und den passenden Kasten auf der
-   Events-Seite. Zuletzt lief darüber das Speed Dating; nach der
-   Veranstaltung wurden die Inhalte entfernt, die Gestaltung nicht.
+   Der Streifen oben auf der Startseite weist auf den nächsten Termin hin;
+   der passende Kasten steht auf der Events-Seite (siehe weiter unten bei
+   „Hervorgehobener Termin"). Der fertige HTML-Block zum Einsetzen steht in
+   INHALTE-BEARBEITEN.md, Abschnitt „Terminhinweis oben auf der Startseite".
+   Wer hier aufräumt, macht damit auch jene Vorlage kaputt.
 
-   Der fertige HTML-Block zum Wiedereinsetzen steht in INHALTE-BEARBEITEN.md,
-   Abschnitt „Terminhinweis oben auf der Startseite". Wer hier aufräumt,
-   macht damit auch jene Vorlage kaputt.
-
-   Nachgebaut nach dem Flyer: dunkler Café-Abend, Neon-Schriftzug, Rosé.
-   Der Rest der Seite ist hell – dadurch sticht der Hinweis heraus, ohne zu
-   blinken. Bewusst als HTML statt als Bild, damit er auf jedem Bildschirm
-   scharf bleibt und sich umbrechen kann. */
+   Bewusst ruhig gehalten: heller Grund, braune Schrift, keine Leuchteffekte.
+   Der erste Entwurf (dunkel, Neon-Schrift) wirkte zu sehr nach Party –
+   der Streifen soll aussehen wie ein Aushang im Café, nicht wie ein Club. */
 
 .aktion-banner {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 0.4rem 2.2rem;
-  padding: 1.35rem 1.5rem 1.45rem;
+  gap: 0.6rem 2rem;
+  padding: 1rem 1.5rem;
+  background: var(--creme);
+  border-bottom: 1px solid var(--linie);
+  color: var(--braun);
   text-decoration: none;
   text-align: center;
-  position: relative;
-  isolation: isolate;
-  color: #fff;
-  /* Warmes Dunkel mit einem Lichtschein oben in der Mitte – wie eine
-     Leuchtreklame, die den Raum hinter sich anstrahlt. */
-  background:
-    radial-gradient(70% 130% at 50% -20%, rgba(255, 138, 165, 0.28) 0%, rgba(255, 138, 165, 0) 70%),
-    linear-gradient(180deg, #33222a 0%, #241a17 100%);
-}
-
-/* Die feine Leuchtlinie oben und unten fasst den Streifen ein. */
-.aktion-banner::before,
-.aktion-banner::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: linear-gradient(90deg,
-    rgba(255, 194, 207, 0) 0%,
-    rgba(255, 194, 207, 0.75) 50%,
-    rgba(255, 194, 207, 0) 100%);
 }
 
 .aktion-banner[hidden] { display: none; }
-.aktion-banner::before { top: 0; }
-.aktion-banner::after  { bottom: 0; }
 
 .aktion-text {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.15rem;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.15rem 0.9rem;
 }
 
+/* Die kleine Zeile über dem Titel. Im Termin-Kasten der Events-Seite
+   (dunkler Grund) steht sie in Rosé mit Herzchen, im Streifen schlicht. */
 .aktion-marke {
   display: inline-flex;
   align-items: center;
@@ -1266,7 +1243,6 @@ html[lang="en"] .oeffnungszeiten-tabelle tr.heute td:first-child::after {
   color: #ffc2cf;
 }
 
-/* Herzchen links und rechts der Zeile – dieselbe Handschrift wie der Flyer. */
 .aktion-marke::before,
 .aktion-marke::after {
   content: "\2661";
@@ -1274,21 +1250,20 @@ html[lang="en"] .oeffnungszeiten-tabelle tr.heute td:first-child::after {
   font-size: 1.1em;
 }
 
-/* Der Neon-Schriftzug. Serifen und Neon vertragen sich nicht – deshalb hier
-   bewusst die Grotesk, versal und weit gesperrt, mit gestaffeltem Schein. */
+.aktion-banner .aktion-marke {
+  letter-spacing: 0.16em;
+  color: var(--terracotta-dunkel);
+}
+
+.aktion-banner .aktion-marke::before,
+.aktion-banner .aktion-marke::after { content: none; }
+
 .aktion-titel {
-  font-family: var(--schrift);
-  font-size: clamp(1.35rem, 3.6vw, 1.9rem);
-  font-weight: 800;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
-  line-height: 1.1;
-  color: #fff;
-  text-shadow:
-    0 0 4px rgba(255, 255, 255, 0.85),
-    0 0 12px rgba(255, 138, 165, 0.95),
-    0 0 28px rgba(255, 138, 165, 0.6),
-    0 0 54px rgba(255, 138, 165, 0.35);
+  font-family: var(--schrift-titel);
+  font-size: clamp(1.2rem, 3vw, 1.45rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--braun);
 }
 
 .aktion-daten {
@@ -1296,72 +1271,57 @@ html[lang="en"] .oeffnungszeiten-tabelle tr.heute td:first-child::after {
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 0.2rem 0.7rem;
+  gap: 0.1rem 0.6rem;
   font-size: 0.97rem;
-  color: #f3dbe0;
+  color: var(--braun-weich);
 }
 
 .aktion-daten strong {
-  color: #fff;
+  color: var(--braun);
   font-weight: 700;
 }
 
 /* Trennpunkte zwischen den Angaben, die beim Umbruch nicht stören. */
 .aktion-daten span + span::before {
   content: "\00b7";
-  margin-right: 0.7rem;
-  color: rgba(255, 194, 207, 0.7);
+  margin-right: 0.6rem;
+  color: var(--linie);
 }
 
 .aktion-mehr {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  min-height: 46px;
-  padding: 0.5rem 1.4rem;
+  min-height: 44px;
+  padding: 0.45rem 1.25rem;
+  border: 1.5px solid var(--braun);
   border-radius: 999px;
-  background: #ffc2cf;
-  color: #241a17;
+  color: var(--braun);
   font-weight: 700;
-  font-size: 0.97rem;
+  font-size: 0.95rem;
   white-space: nowrap;
-  box-shadow: 0 0 18px rgba(255, 138, 165, 0.35);
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .aktion-banner:hover .aktion-mehr,
 .aktion-banner:focus-visible .aktion-mehr {
-  background: #fff;
-  box-shadow: 0 0 26px rgba(255, 138, 165, 0.55);
+  background: var(--braun);
+  color: var(--creme);
 }
 
 .aktion-mehr .pfeil { transition: transform 0.2s ease; }
-.aktion-banner:hover .aktion-mehr .pfeil { transform: translateX(4px); }
+.aktion-banner:hover .aktion-mehr .pfeil { transform: translateX(3px); }
 
-/* Auf dem Handy stapelt sich alles ohnehin – dann darf der Knopf die volle
-   Breite bekommen, das trifft man mit dem Daumen sicherer. */
+/* Auf dem Handy untereinander – sonst rutschen die Trennpunkte an den
+   Zeilenanfang, weil die Zeile umbricht. */
 @media (max-width: 560px) {
-  .aktion-banner { gap: 0.9rem; padding: 1.2rem 1.25rem 1.35rem; }
-  .aktion-mehr { width: 100%; justify-content: center; }
-
-  /* Untereinander statt nebeneinander – sonst rutschen die Trennpunkte an
-     den Zeilenanfang, weil die Zeile umbricht. */
-  .aktion-daten { flex-direction: column; gap: 0.1rem; }
+  .aktion-banner { flex-direction: column; gap: 0.7rem; padding: 1rem 1.25rem 1.15rem; }
+  .aktion-text { flex-direction: column; align-items: center; gap: 0.1rem; }
+  .aktion-daten { flex-direction: column; gap: 0; }
   .aktion-daten span + span::before { content: none; }
 }
 
-/* Im Modus „starker Kontrast" fällt der Schein weg – er verwischt die
-   Buchstabenkanten, und genau darauf ist der Modus nicht angewiesen. */
-html[data-kontrast="stark"] .aktion-banner {
-  background: #17100e;
-  border-top: 2px solid #ffc2cf;
-  border-bottom: 2px solid #ffc2cf;
-}
-
-html[data-kontrast="stark"] .aktion-banner::before,
-html[data-kontrast="stark"] .aktion-banner::after { display: none; }
-
-html[data-kontrast="stark"] .aktion-titel { text-shadow: none; }
-html[data-kontrast="stark"] .aktion-mehr { box-shadow: none; }
+html[data-kontrast="stark"] .aktion-banner { border-bottom-width: 2px; }
 
 /* ---------- Events und Feiern ---------- */
 
@@ -1477,7 +1437,8 @@ html[data-kontrast="stark"] .aktion-mehr { box-shadow: none; }
 }
 
 /* ---------- Hervorgehobener Termin auf der Events-Seite ----------
-   Dieselbe Optik wie der Banner oben, damit beides zusammengehört. */
+   Dunkler Kasten, damit der Flyer darin zur Geltung kommt. Der Streifen auf
+   der Startseite ist inzwischen hell und ruhig gestaltet. */
 
 .termin {
   position: relative;
